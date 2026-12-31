@@ -1,6 +1,6 @@
 export const PERFIL = {
   nome: "Eduardo Viudes Chorro",
-  cargo: "Desenvolvedor Full Stack com foco em IA",
+  cargo: "Engenheiro de Software com foco em IA",
   frase: "Levo inteligência artificial generativa para dentro de sistemas corporativos que já existem.",
   email: "viudeschorro@gmail.com",
   linkedin: "https://www.linkedin.com/in/eduardoviudes",
