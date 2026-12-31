@@ -26,7 +26,7 @@ export function Contato() {
   return (
     <section className="faixa" id="contato">
       <h2>Vamos conversar?</h2>
-      <p>Procuro uma vaga de desenvolvedor júnior. Escreva por e-mail ou me chame no LinkedIn.</p>
+      <p>Escreva por e-mail ou me chame no LinkedIn.</p>
       <a id="email" ref={email} href={`mailto:${PERFIL.email}`}>{PERFIL.email}</a>
       <div className="bts">
         <button className="bt" type="button" onClick={copiar}>{aviso || "Copiar e-mail"}</button>
