@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { AGENTRAMA, MARATONAI, OUTROS_PROJETOS } from "../dados/projetos.ts";
-import inicio from "../imagens/maratonai-inicio.webp";
+import capaMaratonai from "../imagens/maratonai-capa.webp";
 import { DetalhesAgentrama, DetalhesMaratonai, DetalhesOutro } from "./Detalhes.tsx";
 import { JanelaProjeto } from "./JanelaProjeto.tsx";
 
@@ -15,7 +15,10 @@ interface Item {
   detalhes: ReactNode;
 }
 
-const Capa = ({ src }: { src: string }) => <img src={src} alt="" loading="lazy" />;
+/** `inteira` mostra a imagem sem cortar as laterais. */
+const Capa = ({ src, inteira }: { src: string; inteira?: boolean }) => (
+  <img src={src} alt="" loading="lazy" className={inteira ? "inteira" : undefined} />
+);
 
 const MiniFluxo = () => (
   <div className="mini">
@@ -30,7 +33,7 @@ const ITENS: Item[] = [
   {
     ...MARATONAI,
     tecnologias: ["Next.js", "TypeScript", "Redis"],
-    capa: <Capa src={inicio} />,
+    capa: <Capa src={capaMaratonai} inteira />,
     detalhes: <DetalhesMaratonai />,
   },
   {

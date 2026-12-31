@@ -42,6 +42,11 @@
   object-fit: cover;
   object-position: left top;
 }
+/* O fundo é o da própria captura, para a sobra não aparecer. */
+.capa .inteira {
+  object-fit: contain;
+  background: #0b0912;
+}
 .cartao > div:last-child {
   display: flex;
   flex: 1;
