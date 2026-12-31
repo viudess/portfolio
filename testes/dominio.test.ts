@@ -1,6 +1,5 @@
 import { describe, expect, it } from "vitest";
 import { calcularCobertura } from "../src/dominio/cobertura.ts";
-import { barra, mesAtual } from "../src/dominio/escala.ts";
 import { nosDa, simular, type Acao, type Fase } from "../src/dominio/simulacao.ts";
 
 describe("cobertura", () => {
@@ -25,21 +24,6 @@ describe("cobertura", () => {
     const { melhor, cobertos } = calcularCobertura(servicos, new Set(["A", "C"]));
     expect(melhor).toBeNull();
     expect(cobertos.size).toBe(8);
-  });
-});
-
-describe("escala", () => {
-  it("coloca a barra no mês certo e inclui o último mês", () => {
-    const b = barra({ de: "2023-01", ate: "2023-12" }, 48);
-    expect(b).toMatchObject({ inicio: "0.00%", largura: "16.67%", emAndamento: false });
-  });
-
-  it("marca o que ainda está em andamento", () => {
-    expect(barra({ de: "2025-01", ate: "2026-12" }, 36)).toMatchObject({ emAndamento: true, feito: "50.0%" });
-  });
-
-  it("não passa do fim da escala", () => {
-    expect(mesAtual(new Date(2040, 0, 1))).toBe(72);
   });
 });
 

@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { FATOS, PERFIL } from "../dados/perfil.ts";
+import { PERFIL } from "../dados/perfil.ts";
 import { usePilha } from "../peca/usePilha.ts";
 import { Externo } from "./Externo.tsx";
 
@@ -51,14 +51,6 @@ export function Heroi() {
           ))}
         </div>
       </div>
-      <dl className="fatos">
-        {FATOS.map((f) => (
-          <div key={f.termo}>
-            <dt>{f.termo}</dt>
-            <dd>{f.valor}</dd>
-          </div>
-        ))}
-      </dl>
     </section>
   );
 }

@@ -7,12 +7,6 @@ export const PERFIL = {
   github: "https://github.com/viudess",
 };
 
-export const FATOS = [
-  { termo: "Hoje", valor: "Estágio em desenvolvimento, IA e Inovação no Banco Daycoval" },
-  { termo: "Formação", valor: "Engenharia de Software na FIAP, até dez. 2028" },
-  { termo: "Busco", valor: "Vaga de desenvolvedor júnior" },
-];
-
 export const SOBRE = [
   "Comecei a programar no ensino médio técnico da FIAP, em 2023. Hoje curso Engenharia de Software na mesma instituição e faço estágio em TI no Banco Daycoval, no time de Inovação.",
   "Lá eu desenvolvo APIs em .NET e telas em Angular, e ajudo a ligar plataformas de IA generativa aos sistemas do banco, com atenção à segurança dos modelos.",
