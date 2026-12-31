@@ -1,0 +1,139 @@
+#inicio {
+  position: relative;
+  background: var(--hbg);
+  color: var(--hink);
+  padding: 0 max(20px, calc(50vw - 600px));
+}
+.heroi {
+  display: grid;
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: center;
+  min-height: min(calc(100svh - 190px), 700px);
+}
+.quem {
+  display: grid;
+  gap: 22px;
+  padding: 40px 0;
+  position: relative;
+  z-index: 1;
+}
+.quem h1 {
+  font-size: clamp(42px, 5.7vw, 78px);
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+.quem h1 + p {
+  font-size: clamp(20px, 2vw, 25px);
+  font-weight: 600;
+  line-height: 1.3;
+}
+.quem p + p {
+  font-size: 19px;
+  color: var(--hmut);
+  max-width: 30em;
+}
+#inicio .bt {
+  border-color: var(--hln);
+}
+#inicio .bt:hover,
+#inicio .bt.pr {
+  background: var(--hink);
+  color: var(--hbg);
+  border-color: var(--hink);
+}
+#inicio .bt.pr:hover {
+  background: #ff6a4d;
+  border-color: #ff6a4d;
+  color: #17112b;
+}
+.peca {
+  position: relative;
+  height: clamp(420px, min(52vw, 100svh - 192px), 660px);
+}
+.peca canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  touch-action: pan-y;
+}
+.peca a {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 158px;
+  padding: 7px 0;
+  color: var(--hink);
+  text-decoration: none;
+  line-height: 1.3;
+  font-size: 15px;
+  transition: opacity 0.2s;
+}
+.peca a b {
+  display: block;
+  font-size: 17px;
+  font-weight: 600;
+}
+.peca a span {
+  color: var(--hmut);
+}
+.peca a:hover b,
+.peca a.on b {
+  color: var(--hac, #ff8a72);
+}
+[data-tema="claro"] .peca {
+  --hac: #ffd9d0;
+}
+.fatos {
+  display: grid;
+  grid-template-columns: 1.25fr 1.25fr 1fr;
+  border-top: 1px solid var(--hln);
+}
+.fatos div {
+  padding: 22px 24px 26px 0;
+}
+.fatos div + div {
+  padding-left: 24px;
+  border-left: 1px solid var(--hln);
+}
+.fatos dt {
+  color: var(--hmut);
+  font-size: 16px;
+}
+.fatos dd {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 1.35;
+}
+@media (max-width: 820px) {
+  .heroi {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+    gap: 0;
+  }
+  .quem {
+    padding: 44px 0 8px;
+  }
+  .peca {
+    height: clamp(380px, 100vw, 560px);
+  }
+  .peca a {
+    width: 122px;
+    font-size: 14px;
+  }
+  .peca a b {
+    font-size: 16px;
+  }
+  .fatos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .fatos div,
+  .fatos div + div {
+    padding: 16px 0;
+    border-left: 0;
+  }
+  .fatos div + div {
+    border-top: 1px solid var(--hln);
+  }
+}

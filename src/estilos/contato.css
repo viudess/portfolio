@@ -1,0 +1,35 @@
+#contato {
+  background: var(--campo);
+  color: #fff;
+  --link: #fff;
+  --ac: #fff;
+}
+#contato p {
+  font-size: 19px;
+  color: #e6dfff;
+  margin: 14px 0 clamp(36px, 6vw, 72px);
+}
+#email {
+  display: block;
+  font-size: clamp(22px, 5.4vw, 70px);
+  font-weight: 600;
+  font-stretch: 112%;
+  letter-spacing: -0.035em;
+  line-height: 1.1;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.14em;
+  overflow-wrap: anywhere;
+}
+#contato .bts {
+  margin-top: 34px;
+}
+#contato .bt:hover {
+  background: #fff;
+  color: #33129e;
+  border-color: #fff;
+}
+.rod {
+  padding: 22px max(20px, calc(50vw - 600px));
+  color: var(--mut);
+  font-size: 15px;
+}

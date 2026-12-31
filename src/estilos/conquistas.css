@@ -1,0 +1,64 @@
+.premio {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 20px clamp(24px, 5vw, 70px);
+  align-items: center;
+  margin-top: 36px;
+  padding-bottom: 44px;
+}
+.premio > b {
+  font-size: clamp(120px, 20vw, 264px);
+  line-height: 0.8;
+  font-weight: 700;
+  font-stretch: 120%;
+  letter-spacing: -0.06em;
+  color: var(--link);
+  padding-right: 0.05em;
+}
+.premio h3 {
+  font-size: clamp(26px, 3.4vw, 44px);
+  line-height: 1.12;
+}
+.premio p {
+  margin-top: 12px;
+  color: var(--mut);
+  max-width: 34em;
+}
+.feitos {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 clamp(24px, 5vw, 70px);
+}
+.feitos > div {
+  padding: 24px 0 34px;
+  border-top: 1px solid var(--ln);
+  display: grid;
+  gap: 8px;
+  align-content: start;
+}
+.feitos p {
+  max-width: 34em;
+}
+.certs {
+  margin-top: 30px;
+}
+.certs li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 24px;
+  padding: 13px 0;
+  border-top: 1px solid var(--ln);
+}
+.certs ul {
+  margin-top: 16px;
+}
+.certs a {
+  font-weight: 500;
+}
+@media (max-width: 640px) {
+  .premio,
+  .feitos,
+  .certs li {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
