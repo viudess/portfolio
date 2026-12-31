@@ -38,8 +38,8 @@ export function Competencias() {
   usePilha(canvas, { vao: 3.1, abertura: 2.6, giro: 0.4, foco: COMPETENCIAS[lido]?.camada ?? -1 });
 
   return (
-    <section className="faixa b" id="competencias">
-      <h2>Competências</h2>
+    <div id="competencias">
+      <h3>Competências</h3>
       <div className="camadas">
         <div className="fixo">
           <canvas ref={canvas} aria-hidden="true" />
@@ -47,7 +47,7 @@ export function Competencias() {
         <div ref={lista}>
           {COMPETENCIAS.map((c, i) => (
             <article key={c.area} className={i === lido ? "grupo on" : "grupo"} id={c.camada === undefined ? undefined : `c-${c.camada}`}>
-              <h3>{c.area}</h3>
+              <h4>{c.area}</h4>
               <p>{c.nota}</p>
               <ul>
                 {c.itens.map((t) => (
@@ -58,6 +58,6 @@ export function Competencias() {
           ))}
         </div>
       </div>
-    </section>
+    </div>
   );
 }

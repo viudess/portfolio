@@ -1,7 +1,8 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Cobertura } from "../src/componentes/Cobertura.tsx";
+import { Projetos } from "../src/componentes/Projetos.tsx";
 import { renderizar } from "../src/entrada-servidor.tsx";
 
 afterEach(cleanup);
@@ -33,5 +34,46 @@ describe("demonstração da cobertura", () => {
 
     await userEvent.click(screen.getByRole("button", { name: /Serviço C/ }));
     expect(screen.getByRole("status").textContent).toContain("Você já consegue ver os 8 títulos");
+  });
+});
+
+describe("detalhes dos projetos", () => {
+  // O jsdom não tem estas partes do navegador.
+  beforeAll(() => {
+    vi.stubGlobal("matchMedia", () => new EventTarget());
+    vi.stubGlobal("IntersectionObserver", class {
+      observe() {}
+      disconnect() {}
+    });
+    HTMLDialogElement.prototype.showModal = function () {
+      this.open = true;
+    };
+    HTMLDialogElement.prototype.close = function () {
+      this.open = false;
+    };
+  });
+
+  const irPara = (ancora: string) =>
+    act(() => {
+      history.replaceState(null, "", ancora);
+      dispatchEvent(new HashChangeEvent("hashchange"));
+    });
+
+  it("abre o projeto que está no endereço e limpa o endereço ao fechar", async () => {
+    irPara("#projeto-maratonai");
+    render(<Projetos />);
+    const janela = screen.getByRole("dialog", { name: "Maratonaí" });
+
+    await userEvent.click(screen.getByRole("button", { name: "Fechar" }));
+    expect(janela).toHaveProperty("open", false);
+    expect(location.hash).toBe("");
+  });
+
+  it("troca de projeto quando o endereço muda", () => {
+    render(<Projetos />);
+    irPara("#projeto-agentrama");
+    expect(screen.getByRole("dialog", { name: "Agentrama" })).toBeDefined();
+    irPara("#projetos");
+    expect(screen.queryByRole("dialog")).toBeNull();
   });
 });
