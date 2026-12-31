@@ -1,0 +1,165 @@
+/* CORES. --c1 a --c4 pintam a peça 3D: bloco baixo, bloco alto, base e fundo. */
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --bg: #0e0a1a;
+  --bg2: #161028;
+  --ink: #f3f0fb;
+  --mut: #b6acd0;
+  --ln: #382d59;
+  --link: #bca6ff;
+  --ac: #ff6a4d;
+  --campo: #4c22d6;
+  --hbg: #0e0a1a;
+  --hink: #f3f0fb;
+  --hmut: #b6acd0;
+  --hln: #382d59;
+  --c1: #2f1c7a;
+  --c2: #a98bff;
+  --c3: #1f1546;
+  --c4: #0e0a1a;
+}
+[data-tema="claro"] {
+  color-scheme: light;
+  --bg: #f6f5fa;
+  --bg2: #fff;
+  --ink: #17112b;
+  --mut: #574e70;
+  --ln: #cfc8e0;
+  --link: #4a1fd0;
+  --ac: #c2351a;
+  --campo: #4c22d6;
+  --hbg: #4c22d6;
+  --hink: #fff;
+  --hmut: #ddd3ff;
+  --hln: #7c5cec;
+  --c1: #b9a6f7;
+  --c2: #fff;
+  --c3: #36139f;
+  --c4: #4c22d6;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+* {
+  min-width: 0;
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 84px;
+  -webkit-text-size-adjust: 100%;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    400 17px/1.58 "Mona Sans Variable",
+    Arial,
+    sans-serif;
+  overflow-x: clip;
+}
+h1,
+h2,
+h3,
+p,
+ul,
+ol,
+dl,
+dd {
+  margin: 0;
+}
+ul,
+ol {
+  padding: 0;
+  list-style: none;
+}
+h1,
+h2,
+h3 {
+  font-weight: 600;
+  font-stretch: 112%;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  text-wrap: balance;
+}
+h2 {
+  font-size: clamp(32px, 4.2vw, 52px);
+}
+h3 {
+  font-size: clamp(20px, 2vw, 24px);
+  line-height: 1.22;
+  letter-spacing: -0.01em;
+}
+a {
+  color: var(--link);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+a:hover {
+  text-decoration-thickness: 2px;
+}
+:focus-visible {
+  outline: 3px solid var(--ac);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+.faixa {
+  padding: clamp(64px, 9vw, 128px) max(20px, calc(50vw - 600px));
+}
+.b {
+  background: var(--bg2);
+}
+.mut {
+  color: var(--mut);
+}
+.mono {
+  font-family: "Geist Mono Variable", Consolas, monospace;
+}
+.bt {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 8px 22px;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  background: none;
+  color: inherit;
+  font:
+    600 16px/1.2 "Mona Sans Variable",
+    Arial,
+    sans-serif;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    color 0.15s;
+}
+.bt:hover {
+  background: var(--ink);
+  color: var(--bg);
+  border-color: var(--ink);
+}
+.bts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+.so-leitor {
+  position: absolute;
+  left: -999px;
+}

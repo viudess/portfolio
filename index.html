@@ -1,14 +1,28 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt-BR" data-tema="escuro">
   <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/src/images/Viudes.png" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfólio - Eduardo Viudes</title>
-    <link href="/dist/styles.css" rel="stylesheet">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eduardo Viudes, desenvolvedor full stack com foco em IA</title>
+    <meta name="description" content="Portfólio de Eduardo Viudes Chorro, desenvolvedor full stack com foco em IA. Projetos, competências, experiência e contato." />
+    <link rel="canonical" href="https://viudess.github.io/portfolio/" />
+    <link rel="icon" type="image/svg+xml" href="/icone.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:url" content="https://viudess.github.io/portfolio/" />
+    <meta property="og:title" content="Eduardo Viudes, desenvolvedor full stack com foco em IA" />
+    <meta property="og:description" content="Projetos, competências, experiência e contato." />
+    <meta property="og:image" content="https://viudess.github.io/portfolio/compartilhar.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script>
+      // Aplica o tema salvo antes da primeira pintura, para a página não piscar.
+      try {
+        if (localStorage.getItem("tema") === "claro") document.documentElement.dataset.tema = "claro";
+      } catch {}
+    </script>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <div id="raiz"><!--conteudo--></div>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
