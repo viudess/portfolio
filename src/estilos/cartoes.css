@@ -1,0 +1,201 @@
+.cartoes {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(16px, 2vw, 26px);
+  margin-top: 36px;
+}
+/* Os dois principais dividem a primeira linha. */
+.cartoes li {
+  grid-column: span 2;
+}
+.cartoes li:nth-child(-n + 2) {
+  grid-column: span 3;
+}
+.cartao {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+  background: var(--bg2);
+  color: var(--ink);
+  text-decoration: none;
+  transition:
+    border-color 0.2s,
+    translate 0.2s;
+}
+.cartao:hover {
+  border-color: var(--link);
+  translate: 0 -3px;
+}
+.capa {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-bottom: 1px solid var(--ln);
+  background: var(--bg);
+}
+.capa img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: left top;
+}
+.cartao > div:last-child {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  padding: clamp(18px, 2vw, 26px);
+}
+.cartao h3 {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 16px;
+}
+.cartao .sit {
+  font-size: 15px;
+  letter-spacing: 0;
+}
+.cartao .mono {
+  font-size: 14px;
+}
+.abrir {
+  margin-top: auto;
+  padding-top: 8px;
+  color: var(--link);
+  font-weight: 600;
+}
+.cartao:hover .abrir {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Capa do Agentrama, que ainda não tem telas: o fluxo em miniatura. */
+.mini {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 9%;
+  height: 100%;
+  padding: 0 8%;
+}
+/* Uma linha só, atrás das caixas: laranja até a aprovação, apagada depois dela. */
+.mini::before {
+  content: "";
+  position: absolute;
+  inset: calc(50% - 1px) 12% auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--ac) 66%, var(--ln) 0);
+}
+.mini i {
+  position: relative;
+  flex: 1;
+  aspect-ratio: 1.5;
+  border-radius: 8px;
+  background: var(--campo);
+}
+.mini i:nth-child(3) {
+  border: 2px solid var(--ac);
+  background: var(--bg2);
+}
+.mini i:nth-child(4) {
+  border: 1px solid var(--ln);
+  background: var(--bg2);
+}
+
+/* Detalhes do projeto */
+html:has(dialog[open]) {
+  overflow: hidden;
+}
+.projeto {
+  width: min(1120px, 100vw - 32px);
+  max-width: none;
+  max-height: calc(100dvh - 48px);
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  border: 1px solid var(--ln);
+  border-radius: 14px;
+  background: var(--bg2);
+  color: var(--ink);
+}
+.projeto::backdrop {
+  background: rgb(8 4 18 / 0.78);
+}
+.projeto:focus {
+  outline: none;
+}
+.barra {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  justify-content: flex-end;
+  padding: 12px clamp(18px, 4vw, 48px);
+  border-bottom: 1px solid var(--ln);
+  background: var(--bg2);
+}
+.barra .bt {
+  min-height: 44px;
+  padding: 4px 16px;
+  border-color: var(--ln);
+}
+.caso {
+  padding: clamp(24px, 4vw, 44px) clamp(18px, 4vw, 48px) clamp(32px, 5vw, 60px);
+}
+.resumido {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: 28px clamp(24px, 4vw, 56px);
+  align-items: start;
+  margin-top: 32px;
+}
+.resumido img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--ln);
+  border-radius: 10px;
+}
+/* Tela de celular: não precisa da largura toda. */
+.resumido .alta {
+  max-width: 290px;
+  justify-self: center;
+}
+@media (max-width: 1000px) {
+  .cartoes li,
+  .cartoes li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
+@media (max-width: 640px) {
+  .cartoes li,
+  .cartoes li:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
+  .resumido {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .projeto {
+    width: 100vw;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    border-radius: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .projeto[open] {
+    animation: abrir 0.22s ease-out;
+  }
+}
+@keyframes abrir {
+  from {
+    opacity: 0;
+    translate: 0 16px;
+  }
+}

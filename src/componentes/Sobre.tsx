@@ -1,7 +1,8 @@
+import { Competencias } from "./Competencias.tsx";
 import { FICHA, SOBRE } from "../dados/perfil.ts";
 
 export const Sobre = () => (
-  <section className="faixa" id="sobre">
+  <section className="faixa b" id="sobre">
     <h2>Sobre mim</h2>
     <div className="txt">
       {SOBRE.map((p) => (
@@ -16,5 +17,6 @@ export const Sobre = () => (
         </div>
       ))}
     </dl>
+    <Competencias />
   </section>
 );

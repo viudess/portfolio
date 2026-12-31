@@ -1,4 +1,3 @@
-import { Competencias } from "./componentes/Competencias.tsx";
 import { Contato } from "./componentes/Contato.tsx";
 import { Externo } from "./componentes/Externo.tsx";
 import { Heroi } from "./componentes/Heroi.tsx";
@@ -12,9 +11,8 @@ export const App = () => (
     <Topo />
     <main id="conteudo">
       <Heroi />
-      <Projetos />
       <Sobre />
-      <Competencias />
+      <Projetos />
       <Contato />
     </main>
     <footer className="rod">
