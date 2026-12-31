@@ -1,6 +1,6 @@
 # Portfólio de Eduardo Viudes
 
-Página pessoal com projetos, competências, experiência e contato: [viudess.github.io/portfolio](https://viudess.github.io/portfolio/).
+Página pessoal com projetos, competências e contato: [viudess.github.io/portfolio](https://viudess.github.io/portfolio/).
 
 ## O que tem de interessante no código
 

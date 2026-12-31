@@ -1,5 +1,5 @@
 #competencias {
-  --c4: var(--bg);
+  --c4: var(--bg2);
 }
 [data-tema="claro"] #competencias {
   --c1: #c3b4f5;
@@ -58,7 +58,7 @@
   .fixo {
     top: 0;
     height: 270px;
-    background: var(--bg);
+    background: var(--bg2);
     z-index: 1;
     border-bottom: 1px solid var(--ln);
   }

@@ -2,11 +2,9 @@ import { useEffect, useState } from "react";
 import { trocarTema, useTema } from "../ganchos/tema.ts";
 
 const SECOES = [
-  ["sobre", "Sobre"],
   ["projetos", "Projetos"],
+  ["sobre", "Sobre mim"],
   ["competencias", "Competências"],
-  ["trajetoria", "Trajetória"],
-  ["conquistas", "Conquistas"],
   ["contato", "Contato"],
 ] as const;
 

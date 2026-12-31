@@ -38,7 +38,7 @@ export function Competencias() {
   usePilha(canvas, { vao: 3.1, abertura: 2.6, giro: 0.4, foco: COMPETENCIAS[lido]?.camada ?? -1 });
 
   return (
-    <section className="faixa" id="competencias">
+    <section className="faixa b" id="competencias">
       <h2>Competências</h2>
       <div className="camadas">
         <div className="fixo">
