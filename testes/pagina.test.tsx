@@ -11,7 +11,7 @@ describe("HTML gerado no build", () => {
   const html = renderizar();
 
   it("já traz os projetos, sem depender de JavaScript", () => {
-    for (const nome of ["Maratonaí", "Agentrama", "Foxpectrum", "Psymosaic"]) expect(html).toContain(nome);
+    for (const nome of ["Maratonaí", "Agentrama", "Foxpectrum", "Magic Sand"]) expect(html).toContain(nome);
     expect(html).toContain("https://maratonai.vercel.app/");
   });
 
@@ -67,6 +67,15 @@ describe("detalhes dos projetos", () => {
     await userEvent.click(screen.getByRole("button", { name: "Fechar" }));
     expect(janela).toHaveProperty("open", false);
     expect(location.hash).toBe("");
+  });
+
+  it("só carrega o LinkedIn quando a pessoa pede o vídeo", async () => {
+    irPara("#projeto-magic-sand");
+    render(<Projetos />);
+    expect(document.querySelector("iframe")).toBeNull();
+
+    await userEvent.click(screen.getByRole("button", { name: "Assistir ao vídeo" }));
+    expect(screen.getByTitle("Vídeo do Magic Sand no LinkedIn")).toBeDefined();
   });
 
   it("troca de projeto quando o endereço muda", () => {

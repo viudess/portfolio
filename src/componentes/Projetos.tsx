@@ -1,7 +1,8 @@
 import type { ReactNode } from "react";
-import { AGENTRAMA, MARATONAI, OUTROS_PROJETOS } from "../dados/projetos.ts";
+import { AGENTRAMA, MAGIC_SAND, MARATONAI, OUTROS_PROJETOS } from "../dados/projetos.ts";
+import capaMagicSand from "../imagens/magic-sand-capa.webp";
 import capaMaratonai from "../imagens/maratonai-capa.webp";
-import { DetalhesAgentrama, DetalhesMaratonai, DetalhesOutro } from "./Detalhes.tsx";
+import { DetalhesAgentrama, DetalhesMagicSand, DetalhesMaratonai, DetalhesOutro } from "./Detalhes.tsx";
 import { JanelaProjeto } from "./JanelaProjeto.tsx";
 
 interface Item {
@@ -10,7 +11,7 @@ interface Item {
   resumo: string;
   situacao?: string;
   /** Só as principais: o cartão é um resumo. */
-  tecnologias: string[];
+  tecnologias?: string[];
   capa: ReactNode;
   detalhes: ReactNode;
 }
@@ -42,6 +43,11 @@ const ITENS: Item[] = [
     capa: <MiniFluxo />,
     detalhes: <DetalhesAgentrama />,
   },
+  {
+    ...MAGIC_SAND,
+    capa: <Capa src={capaMagicSand} />,
+    detalhes: <DetalhesMagicSand />,
+  },
   ...OUTROS_PROJETOS.map((p) => ({
     ...p,
     capa: <Capa src={p.imagem.src} />,
@@ -65,7 +71,7 @@ export const Projetos = () => (
                 {p.situacao && <span className="sit">{p.situacao}</span>}
               </h3>
               <p className="mut">{p.resumo}</p>
-              <span className="mono">{p.tecnologias.join(", ")}</span>
+              {p.tecnologias && <span className="mono">{p.tecnologias.join(", ")}</span>}
               <span className="abrir">Ver detalhes</span>
             </div>
           </a>
