@@ -100,6 +100,37 @@ export const AGENTRAMA = {
   tecnologias: ["C#", ".NET 10", "Microsoft Agent Framework", "Aspire", "PostgreSQL", "Redis", "Angular 22", "SignalR"],
 };
 
+export const BOT_ATAS = {
+  id: "bot-atas",
+  nome: "Bot Atas",
+  resumo: "IA que participa da reunião com você: transcreve, organiza os pontos principais e entrega a ata pronta.",
+  situacao: "Hackathon InovaDay",
+  visao: [
+    {
+      titulo: "Ideia",
+      texto: "E se uma IA pudesse participar da reunião com você? O Bot Atas nasceu dessa pergunta, no InovaDay, o hackathon do Banco Daycoval.",
+    },
+    {
+      titulo: "Durante a reunião",
+      texto: "Acompanha em tempo real, transcreve tudo e identifica responsáveis e prazos. Também pesquisa e contextualiza dúvidas na hora.",
+    },
+    {
+      titulo: "Depois da reunião",
+      texto: "Entrega a ata pronta e gera planilhas e documentos a partir do que foi discutido, para a conversa virar ação.",
+    },
+  ] satisfies Topico[],
+  bastidores: [
+    {
+      titulo: "Valor para o negócio",
+      texto: "Mais produtividade e organização, com menos retrabalho depois de cada reunião.",
+    },
+    {
+      titulo: "Equipe",
+      texto: "Eduardo Viudes Chorro, Mirela Queiroz, Gustavo Figueiredo e Manoela Procópio.",
+    },
+  ] satisfies Topico[],
+};
+
 export const MAGIC_SAND = {
   id: "magic-sand",
   nome: "Magic Sand",

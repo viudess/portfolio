@@ -11,7 +11,7 @@ describe("HTML gerado no build", () => {
   const html = renderizar();
 
   it("já traz os projetos, sem depender de JavaScript", () => {
-    for (const nome of ["Maratonaí", "Agentrama", "Foxpectrum", "Magic Sand"]) expect(html).toContain(nome);
+    for (const nome of ["Maratonaí", "Agentrama", "Foxpectrum", "Magic Sand", "Bot Atas"]) expect(html).toContain(nome);
     expect(html).toContain("https://maratonai.vercel.app/");
   });
 
