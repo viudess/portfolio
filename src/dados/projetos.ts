@@ -105,9 +105,6 @@ export const MAGIC_SAND = {
   nome: "Magic Sand",
   resumo: "Caixa de areia interativa que ensina topografia: a pessoa molda o terreno e a projeção responde na hora.",
   situacao: "2º lugar no NEXT 2025",
-  publicacao: "https://www.linkedin.com/feed/update/urn:li:activity:7392784325345271808/",
-  /** Endereço de incorporação do próprio LinkedIn, com o texto recolhido. */
-  video: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7392784325345271808?collapsed=1",
   visao: [
     {
       titulo: "Objetivo",

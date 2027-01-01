@@ -1,4 +1,4 @@
-import { act, cleanup, render, screen } from "@testing-library/react";
+import { act, cleanup, fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { Cobertura } from "../src/componentes/Cobertura.tsx";
@@ -69,13 +69,14 @@ describe("detalhes dos projetos", () => {
     expect(location.hash).toBe("");
   });
 
-  it("só carrega o LinkedIn quando a pessoa pede o vídeo", async () => {
+  it("para o vídeo quando a janela fecha", () => {
+    const pausar = vi.spyOn(HTMLMediaElement.prototype, "pause").mockImplementation(() => {});
     irPara("#projeto-magic-sand");
     render(<Projetos />);
-    expect(document.querySelector("iframe")).toBeNull();
 
-    await userEvent.click(screen.getByRole("button", { name: "Assistir ao vídeo" }));
-    expect(screen.getByTitle("Vídeo do Magic Sand no LinkedIn")).toBeDefined();
+    fireEvent(screen.getByRole("dialog", { name: "Magic Sand" }), new Event("close"));
+    expect(pausar).toHaveBeenCalledOnce();
+    expect(location.hash).toBe("");
   });
 
   it("troca de projeto quando o endereço muda", () => {
