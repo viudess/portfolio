@@ -1,8 +1,15 @@
 .cartoes {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 26px);
   margin-top: 36px;
+}
+/* Os dois principais dividem a primeira linha. */
+.cartoes li {
+  grid-column: span 2;
+}
+.cartoes li:nth-child(-n + 2) {
+  grid-column: span 3;
 }
 .cartao {
   display: flex;
@@ -180,12 +187,31 @@ html:has(dialog[open]) {
   border: 1px solid var(--ln);
   border-radius: 10px;
 }
+/* Duas quadradas e uma deitada, com a mesma altura. */
+.mista {
+  grid-template-columns: 1fr 1fr 1.333fr;
+}
+.mista > * {
+  aspect-ratio: 1;
+}
+.mista > :last-child {
+  aspect-ratio: 4 / 3;
+}
 .galeria video:fullscreen {
   object-fit: contain;
   border: 0;
 }
+@media (max-width: 1000px) {
+  .cartoes li,
+  .cartoes li:nth-child(-n + 2) {
+    grid-column: span 3;
+  }
+}
 @media (max-width: 640px) {
-  .cartoes,
+  .cartoes li,
+  .cartoes li:nth-child(-n + 2) {
+    grid-column: 1/-1;
+  }
   .galeria,
   .resumido {
     grid-template-columns: minmax(0, 1fr);

@@ -1,4 +1,7 @@
-import { AGENTRAMA, MAGIC_SAND, MARATONAI, type OutroProjeto, type Topico } from "../dados/projetos.ts";
+import { AGENTRAMA, BOT_ATAS, MAGIC_SAND, MARATONAI, type OutroProjeto, type Topico } from "../dados/projetos.ts";
+import botAtas from "../imagens/bot-atas.webp";
+import chaveiros from "../imagens/bot-atas-chaveiros.webp";
+import equipeBotAtas from "../imagens/bot-atas-equipe.webp";
 import areia from "../imagens/magic-sand.webp";
 import equipe from "../imagens/magic-sand-equipe.webp";
 import video from "../imagens/magic-sand.mp4";
@@ -106,6 +109,38 @@ export const DetalhesAgentrama = () => (
     <Simulacao />
     <Topicos classe="det" itens={AGENTRAMA.visao} />
     <Tecnologias itens={AGENTRAMA.tecnologias} nota="Código: repositório privado por enquanto" />
+  </article>
+);
+
+export const DetalhesBotAtas = () => (
+  <article className="caso">
+    <Cabecalho projeto={BOT_ATAS} />
+    <div className="galeria mista">
+      <img
+        src={botAtas}
+        width="720"
+        height="720"
+        loading="lazy"
+        alt="Emblema do Bot Atas: um robô com uma onda de áudio no peito escreve um documento"
+      />
+      <img
+        src={chaveiros}
+        width="640"
+        height="640"
+        loading="lazy"
+        alt="Dois chaveiros do projeto: um com o robô do Bot Atas e outro com a Botata, uma batata de gravata e fone"
+      />
+      <img
+        src={equipeBotAtas}
+        width="800"
+        height="600"
+        loading="lazy"
+        alt="Os quatro integrantes da equipe do Bot Atas à mesa de um restaurante"
+      />
+    </div>
+    <Topicos classe="det" itens={BOT_ATAS.visao} />
+    <Topicos classe="det dois" itens={BOT_ATAS.bastidores} />
+    <p className="mut nota">Projeto feito para o banco: aqui aparece só o conceito, sem o código.</p>
   </article>
 );
 

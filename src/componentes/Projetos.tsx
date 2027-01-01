@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
-import { AGENTRAMA, MAGIC_SAND, MARATONAI, OUTROS_PROJETOS } from "../dados/projetos.ts";
+import { AGENTRAMA, BOT_ATAS, MAGIC_SAND, MARATONAI, OUTROS_PROJETOS } from "../dados/projetos.ts";
+import capaBotAtas from "../imagens/bot-atas-capa.webp";
 import capaMagicSand from "../imagens/magic-sand-capa.webp";
 import capaMaratonai from "../imagens/maratonai-capa.webp";
-import { DetalhesAgentrama, DetalhesMagicSand, DetalhesMaratonai, DetalhesOutro } from "./Detalhes.tsx";
+import { DetalhesAgentrama, DetalhesBotAtas, DetalhesMagicSand, DetalhesMaratonai, DetalhesOutro } from "./Detalhes.tsx";
 import { JanelaProjeto } from "./JanelaProjeto.tsx";
 
 interface Item {
@@ -42,6 +43,11 @@ const ITENS: Item[] = [
     tecnologias: ["C#", ".NET", "Angular", "PostgreSQL"],
     capa: <MiniFluxo />,
     detalhes: <DetalhesAgentrama />,
+  },
+  {
+    ...BOT_ATAS,
+    capa: <Capa src={capaBotAtas} />,
+    detalhes: <DetalhesBotAtas />,
   },
   {
     ...MAGIC_SAND,
