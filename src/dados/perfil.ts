@@ -16,6 +16,5 @@ export const SOBRE = [
 export const FICHA = [
   { termo: "Local", valor: "São Paulo, Brasil" },
   { termo: "Idiomas", valor: "Português nativo, inglês avançado e espanhol básico" },
-  { termo: "Interesses", valor: "Acessibilidade, bom design e código limpo" },
-  { termo: "Fora do código", valor: "Música e violão" },
+  { termo: "Interesses", valor: "Entrega de valor, qualidade de software e entendimento do negócio" },
 ];
