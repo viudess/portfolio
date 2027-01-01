@@ -24,6 +24,11 @@
   padding: 14px 0;
   border-top: 1px solid var(--ln);
 }
+/* 3px: o topo das letras coincide com o da primeira linha do texto ao lado. */
+.ficha div:first-child {
+  padding-top: 3px;
+  border-top: 0;
+}
 .ficha dt {
   color: var(--mut);
   font-size: 16px;
