@@ -8,9 +8,9 @@ export const PERFIL = {
 };
 
 export const SOBRE = [
-  "Comecei a programar no ensino médio técnico da FIAP, em 2023. Hoje curso Engenharia de Software na mesma instituição e faço estágio em TI no Banco Daycoval, no time de Inovação.",
-  "Lá eu desenvolvo APIs em .NET e telas em Angular, e ajudo a ligar plataformas de IA generativa aos sistemas do banco, com atenção à segurança dos modelos.",
-  "Encaro cada projeto como uma chance de evoluir na parte técnica e na visão de negócio.",
+  "Sou apaixonado por entender como a tecnologia pode transformar negócios e otimizar o dia a dia corporativo.",
+  "Atualmente, faço parte do time de TI do Banco Daycoval com foco em inovação e inteligência artificial, além de cursar Engenharia de Software na FIAP.",
+  "Encaro cada projeto como uma chance de evoluir tanto tecnicamente quanto na visão de negócio. Busco construir uma trajetória sólida em tecnologia, contribuindo para equipes colaborativas e soluções que tragam valor real.",
 ];
 
 export const FICHA = [
