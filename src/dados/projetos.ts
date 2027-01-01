@@ -11,6 +11,7 @@ export interface OutroProjeto {
   id: string;
   nome: string;
   resumo: string;
+  situacao?: string;
   imagem: { src: string; largura: number; altura: number; alt: string };
   visao: Topico[];
   tecnologias: string[];
@@ -167,6 +168,7 @@ export const OUTROS_PROJETOS: OutroProjeto[] = [
     id: "foxpectrum",
     nome: "Foxpectrum",
     resumo: "Organizador de rotina familiar que apoia pessoas neurodivergentes e quem as acompanha.",
+    situacao: "2º lugar na Future Fest 2024",
     imagem: {
       src: foxpectrumApp,
       largura: 358,
@@ -181,6 +183,10 @@ export const OUTROS_PROJETOS: OutroProjeto[] = [
       {
         titulo: "Solução",
         texto: "Um só aplicativo reúne medicações, eventos da semana, histórias sociais e um guia de direitos. O botão de crise avisa a família e pede ajuda.",
+      },
+      {
+        titulo: "Resultado",
+        texto: "O projeto do grupo ficou em 2º lugar na Future Fest 2024, da FIAP.",
       },
     ],
     tecnologias: ["Angular", "TypeScript"],
