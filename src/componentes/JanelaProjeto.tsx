@@ -20,6 +20,12 @@ export function JanelaProjeto({ id, nome, children }: { id: string; nome: string
     if (e.target === janela.current) limparAncora();
   };
 
+  const aoFechar = () => {
+    // Fechada, a janela some, mas um vídeo continuaria tocando.
+    janela.current?.querySelectorAll("video").forEach((v) => v.pause());
+    if (aberta) limparAncora();
+  };
+
   return (
     <dialog
       ref={janela}
@@ -28,7 +34,7 @@ export function JanelaProjeto({ id, nome, children }: { id: string; nome: string
       aria-label={nome}
       tabIndex={-1}
       onClick={fecharNoFundo}
-      onClose={() => aberta && limparAncora()}
+      onClose={aoFechar}
     >
       <div className="barra">
         <button className="bt" type="button" onClick={limparAncora}>
