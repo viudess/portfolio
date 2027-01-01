@@ -1,6 +1,4 @@
 import foxpectrumApp from "../imagens/foxpectrum-app.webp";
-import foxpectrumPagina from "../imagens/foxpectrum-pagina.webp";
-import psymosaic from "../imagens/psymosaic.webp";
 
 export interface Topico {
   titulo: string;
@@ -102,6 +100,40 @@ export const AGENTRAMA = {
   tecnologias: ["C#", ".NET 10", "Microsoft Agent Framework", "Aspire", "PostgreSQL", "Redis", "Angular 22", "SignalR"],
 };
 
+export const MAGIC_SAND = {
+  id: "magic-sand",
+  nome: "Magic Sand",
+  resumo: "Caixa de areia interativa que ensina topografia: a pessoa molda o terreno e a projeção responde na hora.",
+  situacao: "2º lugar no NEXT 2025",
+  publicacao: "https://www.linkedin.com/feed/update/urn:li:activity:7392784325345271808/",
+  /** Endereço de incorporação do próprio LinkedIn, com o texto recolhido. */
+  video: "https://www.linkedin.com/embed/feed/update/urn:li:activity:7392784325345271808?collapsed=1",
+  visao: [
+    {
+      titulo: "Objetivo",
+      texto: "Ensinar topografia, relevo e meio ambiente de forma prática e imersiva, com a mão na areia.",
+    },
+    {
+      titulo: "Solução",
+      texto: "A areia vira ilhas, mares e montanhas em tempo real, conforme a mão molda o terreno. Jogos como pescaria, proteção de animais e desafios de memória completam a experiência.",
+    },
+    {
+      titulo: "Resultado",
+      texto: "2º lugar em Iniciação Científica no NEXT 2025, o evento de inovação da FIAP, entre 33 projetos da categoria.",
+    },
+  ] satisfies Topico[],
+  bastidores: [
+    {
+      titulo: "Equipe",
+      texto: "Eduardo Viudes Chorro, Pedro Araújo, Giovanna Luiza Bento, Gabriel José Spioni Estevão e Luana Gomes da Silva, com orientação de Mauricio Neto.",
+    },
+    {
+      titulo: "Próximo passo",
+      texto: "Levar a ideia para áreas grandes, com drones, sensores e visão computacional, para monitorar regiões rurais e ajudar a prevenir riscos como queimadas.",
+    },
+  ] satisfies Topico[],
+};
+
 export const OUTROS_PROJETOS: OutroProjeto[] = [
   {
     id: "foxpectrum",
@@ -126,53 +158,5 @@ export const OUTROS_PROJETOS: OutroProjeto[] = [
     tecnologias: ["Angular", "TypeScript"],
     site: "https://fox-app-beta.vercel.app/",
     codigo: "https://github.com/viudess/fox-app",
-  },
-  {
-    id: "pagina-foxpectrum",
-    nome: "Página da Foxpectrum",
-    resumo: "Apresenta o aplicativo e a proposta da startup Rapoitech a novos usuários.",
-    imagem: {
-      src: foxpectrumPagina,
-      largura: 1220,
-      altura: 914,
-      alt: "Página da Foxpectrum, com a raposa roxa da marca e o convite para conhecer o projeto",
-    },
-    visao: [
-      {
-        titulo: "Problema",
-        texto: "Quem ainda não conhece o aplicativo precisa entender rápido para quem ele é e no que ajuda.",
-      },
-      {
-        titulo: "Solução",
-        texto: "Uma página responsiva mostra os benefícios do produto e chama para a ação em pontos estratégicos.",
-      },
-    ],
-    tecnologias: ["React", "Tailwind CSS"],
-    site: "https://viudess.github.io/fox-site/",
-    codigo: "https://github.com/viudess/fox-site",
-  },
-  {
-    id: "psymosaic",
-    nome: "Psymosaic",
-    resumo: "Promove o autoconhecimento e facilita o acesso a serviços psicológicos.",
-    imagem: {
-      src: psymosaic,
-      largura: 1220,
-      altura: 912,
-      alt: "Página inicial da Psymosaic, com serviços como terapia em grupo e consulta com psicólogo",
-    },
-    visao: [
-      {
-        titulo: "Problema",
-        texto: "Encontrar apoio psicológico pode ser difícil para quem não sabe por onde começar.",
-      },
-      {
-        titulo: "Solução",
-        texto: "O site reúne serviços como terapia em grupo e consulta com psicólogo, e recebe voluntários.",
-      },
-    ],
-    tecnologias: ["JavaScript", "Bootstrap"],
-    site: "https://viudess.github.io/psymosaic/",
-    codigo: "https://github.com/viudess/psymosaic",
   },
 ];

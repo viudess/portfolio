@@ -1,4 +1,6 @@
-import { AGENTRAMA, MARATONAI, type OutroProjeto, type Topico } from "../dados/projetos.ts";
+import { AGENTRAMA, MAGIC_SAND, MARATONAI, type OutroProjeto, type Topico } from "../dados/projetos.ts";
+import areia from "../imagens/magic-sand.webp";
+import equipe from "../imagens/magic-sand-equipe.webp";
 import celular from "../imagens/maratonai-celular.webp";
 import icone from "../imagens/maratonai-icone.svg";
 import inicio from "../imagens/maratonai-inicio.webp";
@@ -6,6 +8,7 @@ import selecao from "../imagens/maratonai-selecao.webp";
 import { Cobertura } from "./Cobertura.tsx";
 import { Externo } from "./Externo.tsx";
 import { Simulacao } from "./Simulacao.tsx";
+import { VideoMagicSand } from "./VideoMagicSand.tsx";
 
 const Topicos = ({ itens, classe }: { itens: Topico[]; classe: string }) => (
   <div className={classe}>
@@ -102,6 +105,34 @@ export const DetalhesAgentrama = () => (
     <Simulacao />
     <Topicos classe="det" itens={AGENTRAMA.visao} />
     <Tecnologias itens={AGENTRAMA.tecnologias} nota="Código: repositório privado por enquanto" />
+  </article>
+);
+
+export const DetalhesMagicSand = () => (
+  <article className="caso">
+    <Cabecalho projeto={MAGIC_SAND} />
+    <div className="galeria">
+      <img
+        src={areia}
+        width="800"
+        height="1000"
+        loading="lazy"
+        alt="Mão moldando a areia do Magic Sand, com ilhas verdes e mares azuis projetados sobre ela"
+      />
+      <VideoMagicSand />
+      <img
+        src={equipe}
+        width="480"
+        height="640"
+        loading="lazy"
+        alt="Equipe do Magic Sand no NEXT 2025, com medalhas e shapes de skate da premiação"
+      />
+    </div>
+    <p className="mut nota">
+      <Externo href={MAGIC_SAND.publicacao}>Ver a publicação no LinkedIn</Externo>
+    </p>
+    <Topicos classe="det" itens={MAGIC_SAND.visao} />
+    <Topicos classe="det dois" itens={MAGIC_SAND.bastidores} />
   </article>
 );
 
