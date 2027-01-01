@@ -2,7 +2,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   gap: 12px 30px;
-  align-items: end;
+  align-items: start;
 }
 .cab h3 {
   font-size: clamp(28px, 3.4vw, 42px);
@@ -15,6 +15,12 @@
 .sit {
   font-weight: 600;
   color: var(--ac);
+}
+/* Mesma altura de linha do título, para os dois ficarem centralizados. */
+@media (min-width: 821px) {
+  .cab .sit {
+    line-height: calc(clamp(28px, 3.4vw, 42px) * 1.22);
+  }
 }
 .demo {
   margin-top: 26px;
